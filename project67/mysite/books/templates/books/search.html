@@ -1,27 +1,46 @@
 {% extends 'books/base.html' %}
 
+{% load static %}
+<link rel="stylesheet" href="{% static 'books/css/search.css' %}">
+
 {% block title %}Поиск книг{% endblock %}
 
 {% block content %}
-<div class="search-container">
-    <div class="search-panel">
-        <h1>Поиск книг</h1>
-        <form method="GET" action="{% url 'search' %}" class="search-form">
-            <input type="text" name="q" placeholder="Введите название книги" class="search-input" autocomplete="off">
-        </form>
-    </div>
 
-    <div class="result-container">
-        {% if books %}
-            <h3>Результаты поиска:</h3>
-            <ul>
-                {% for book in books %}
-                    <li><b><a href="{% url 'book_detail' book.id %}">{{ book.title }}</a></b></li>
+<form method="POST" action="{% url 'search' %}" class="search-form">
+    {% csrf_token %}
+
+        {% if form.errors %}
+        <div class="search-errors">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <p>{{ field.label }}: {{ error }}</p>
                 {% endfor %}
-            </ul>
-        {% elif request.GET.q %}
-            <h3>Ничего не найдено.</h3>
-        {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <input type="text" name="q" placeholder="Введите название книги" class="search-input">
+    <select name="sort" class="search-select">
+        <option value="title">По названию</option>
+        <option value="-title">По названию (обратно)</option>
+        <option value="-publication_date">Сначала новые</option>
+        <option value="publication_date">Сначала старые</option>
+    </select>
+    <div class="radio-group">
+        <label><input type="radio" name="search_by" value="title" checked> Название</label>
+        <label><input type="radio" name="search_by" value="author"> Автор</label>
     </div>
-</div>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="has_image"> Только с изображением</label>
+    </div>
+    <button type="submit" class="search-button">
+        <i class="fa fa-search"></i>
+    </button>
+</form>
+
+
+
+
 {% endblock %}
+

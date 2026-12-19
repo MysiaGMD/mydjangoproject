@@ -1,0 +1,63 @@
+.search-form {
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.search-select {
+    padding:15px;
+    width:300px;
+    border-radius: 20px;
+    border:none;
+    font-size: 18px;
+}
+
+.radio-group, 
+.checkbox-group {
+    font-size: 20px;
+    color:#fefae0;
+}
+
+.radio-group label,
+.checkbox-group label {
+    margin-right:20px;
+}
+
+
+.search-form p {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 28px;
+    color: #fff;
+    margin: 0;
+}
+
+
+.search-form button {
+    width: 350px;
+    border-radius: 10px;
+    margin-left: 0;
+}
+
+
+.search-form input[type="text"],
+.search-form input[type="email"],
+.search-form textarea {
+    width: 450px;
+    padding: 20px;
+    font-size: 25px;
+    border-radius: 30px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.search-form textarea {
+    height: 70px;
+}
+
+
+.feedback-message {
+    font-size: 22px;
+    color: #fff;
+}

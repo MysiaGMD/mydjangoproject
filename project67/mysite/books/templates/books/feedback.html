@@ -1,0 +1,33 @@
+{% extends 'books/base.html' %}
+
+
+{% load static %}
+
+{% block title %}Обратная связь{% endblock %}
+
+
+{% block extra_css %}<link rel="stylesheet" href="{% static 'books/css/search.css' %}">{% endblock %}
+
+{% block content %}
+
+<div class="search-container">
+    <div class="search-panel">
+        <h1>Обратная связь</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="feedback-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="search-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="search-button">
+                Отправить
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
